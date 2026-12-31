@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="te" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SS చికెన్ & ఫిష్ సెంటర్ | SS Chicken & Fish Center - Vasili</title>
+    <!-- Crisp Circular Favicon matching the teal & crimson SS emblem -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23FAF8F6' stroke='%23007A78' stroke-width='5'/%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%23C81E3A' stroke-width='2.5' stroke-dasharray='7 4'/%3E%3Cpath d='M32 42 C36 26, 54 24, 60 38 C54 38, 48 34, 44 42 Z' fill='%23C81E3A'/%3E%3Cpath d='M34 62 C45 52, 62 52, 74 62 C62 72, 45 72, 34 62 Z' fill='%23007A78'/%3E%3Ctext x='50' y='86' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='15' fill='%23005452'%3ESS%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Telugu"', 'sans-serif'],
+                        telugu: ['"Noto Sans Telugu"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        tealbrand: {
+                            DEFAULT: '#007A78',
+                            dark: '#005452',
+                            soft: '#E6F3F3',
+                        },
+                        crimsonbrand: {
+                            DEFAULT: '#C81E3A',
+                            dark: '#A0162E',
+                            rose: '#F9A8B8',
+                            soft: '#FFF1F3',
+                        },
+                        cream: '#FAF8F6',
+                        ink: '#14212B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Marquee Banner */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+        .animate-marquee:hover { animation-play-state: paused; }
+
+        /* Smooth Floating Hero Logo & Cards */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+        .animate-float { animation: floatSlow 4.2s ease-in-out infinite; }
+        .animate-float-delay { animation: floatSlow 4.8s ease-in-out 1.2s infinite; }
+
+        /* Rotating Halo Ring around Emblem */
+        @keyframes spinHalo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .logo-halo-ring {
+            background: conic-gradient(from 0deg, #007A78, #F9A8B8, #C81E3A, #005452, #007A78);
+            animation: spinHalo 12s linear infinite;
+        }
+
+        /* Welcome Splash Badge */
+        @keyframes splashFade {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; pointer-events: none; visibility: hidden; }
+        }
+        .splash-screen {
+            animation: splashFade 1.5s ease forwards;
+        }
+
+        /* Slide-over Cart & Modal */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .animate-slide-in { animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in { animation: popIn 0.25s ease-out forwards; }
+
+        @keyframes badgeBump {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.32); }
+        }
+        .animate-bump { animation: badgeBump 0.35s ease; }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-header {
+            background: rgba(250, 248, 246, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+    </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-tealbrand/20 selection:text-tealbrand-dark pb-20 md:pb-0">
+
+    <!-- ==================== WELCOME SPLASH BADGE ==================== -->
+    <div id="splashScreen" class="splash-screen fixed inset-0 z-[60] bg-gradient-to-br from-tealbrand-dark via-tealbrand to-crimsonbrand flex flex-col items-center justify-center text-white">
+        <div class="relative w-28 h-28 rounded-full p-1 bg-white shadow-2xl mb-4 animate-pop-in">
+            <img src="ss-logo.png" alt="SS Chicken & Fish Center" class="w-full h-full rounded-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+            <div class="hidden w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                <svg class="ss-exact-logo w-full h-full" viewBox="0 0 240 240" aria-label="SS చికెన్ & ఫిష్ సెంటర్ Logo"></svg>
+            </div>
+        </div>
+        <div class="text-sm font-extrabold tracking-widest uppercase text-crimsonbrand-rose">బిస్మిల్లా</div>
+        <div class="text-xl font-extrabold mt-1">SS చికెన్ & ఫిష్ సెంటర్</div>
+    </div>
+
+    <!-- ==================== STICKY TOP HEADER ==================== -->
+    <header class="sticky top-0 z-40 glass-header border-b border-tealbrand/15 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-2">
+                <!-- Brand + Circular Logo -->
+                <a href="#home" class="flex items-center gap-2.5 min-w-0 group">
+                    <div class="relative shrink-0 w-11 h-11 md:w-12 md:h-12 rounded-full p-[2px] bg-gradient-to-tr from-tealbrand via-crimsonbrand-rose to-crimsonbrand shadow-md group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-full bg-white overflow-hidden">
+                            <img src="ss-logo.png" alt="SS Chicken & Fish Center Logo" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                            <div class="hidden w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                <svg class="ss-exact-logo w-full h-full" viewBox="0 0 240 240" aria-label="SS చికెన్ & ఫిష్ సెంటర్ Logo"></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-extrabold text-sm sm:text-base md:text-lg leading-tight text-ink truncate" data-i18n="brandName">
+                            SS <span class="text-tealbrand">చికెన్</span> & <span class="text-crimsonbrand">ఫిష్</span> సెంటర్
+                        </div>
+                        <p class="text-[10px] sm:text-xs font-semibold text-tealbrand-dark truncate" data-i18n="brandLoc">బిస్మిల్లా • Bombay Road, Vasili</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6">
+                    <a href="#menu" data-i18n="navMenu" class="text-sm font-bold text-ink/80 hover:text-tealbrand transition-colors">మెనూ</a>
+                    <a href="#combo-builder" data-i18n="navCombos" class="text-sm font-bold text-ink/80 hover:text-crimsonbrand transition-colors">కాంబోస్</a>
+                    <a href="#bulk-orders" data-i18n="navBulk" class="text-sm font-bold text-ink/80 hover:text-tealbrand transition-colors">బల్క్ ఆర్డర్లు</a>
+                    <a href="#about" data-i18n="navAbout" class="text-sm font-bold text-ink/80 hover:text-tealbrand transition-colors">మా గురించి</a>
+                    <a href="#contact" data-i18n="navContact" class="text-sm font-bold text-ink/80 hover:text-crimsonbrand transition-colors">సంప్రదించండి</a>
+                </nav>
+
+                <!-- Right Actions: Language Toggle, Favorites, Cart -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <button onclick="toggleLanguage()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-tealbrand/30 hover:border-tealbrand text-[11px] sm:text-xs font-extrabold shadow-sm transition-all active:scale-95" title="Switch Language">
+                        <span id="langTe" class="text-tealbrand">తెలుగు</span>
+                        <span class="text-gray-300">|</span>
+                        <span id="langEn" class="text-gray-400">EN</span>
+                    </button>
+
+                    <button onclick="jumpToFavorites()" class="relative p-2 rounded-full bg-white border border-crimsonbrand/25 hover:bg-crimsonbrand-soft text-crimsonbrand transition-all active:scale-95" aria-label="Favorites">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                        <span id="favCountBadge" class="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-crimsonbrand text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+                    </button>
+
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-1.5 bg-gradient-to-r from-tealbrand to-crimsonbrand hover:from-tealbrand-dark hover:to-crimsonbrand-dark text-white px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold shadow-md transition-all active:scale-95" aria-label="Open Order List">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline" data-i18n="navOrderList">ఆర్డర్ లిస్ట్</span>
+                        <span id="headerCartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-crimsonbrand text-[11px] font-extrabold">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-tealbrand-dark via-tealbrand to-crimsonbrand text-white">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-crimsonbrand-rose/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-24 w-[28rem] h-[28rem] bg-tealbrand-soft/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 border border-crimsonbrand-rose/60 text-crimsonbrand-rose text-xs sm:text-sm font-extrabold">
+                            ✨ <span data-i18n="blessing">బిస్మిల్లా</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span data-i18n="shopStatus">Open Now • 8:00 AM – 12:30 PM &amp; 5:00 PM – 7:00 PM</span>
+                        </span>
+                    </div>
+
+                    <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl md:text-5xl lg:text-[3.3rem] font-extrabold tracking-tight leading-[1.18] mb-4">
+                        ఇంటి ఇంటిలో <span class="text-crimsonbrand-rose">SS చికెన్ & ఫిష్!</span>
+                    </h1>
+                    <p data-i18n="heroTagline" class="text-base sm:text-lg font-bold text-teal-100 mb-3">
+                        Fresh Chicken, Live Fish, Prawns & Mutton in Vasili
+                    </p>
+                    <p data-i18n="heroDesc" class="text-sm sm:text-base text-white/85 max-w-2xl mx-auto lg:mx-0 mb-7 leading-relaxed">
+                        బొంబాయి హైవే రోడ్, వాసిలి (నెల్లూరు జిల్లా) లోని మీ విశ్వసనీయ నాన్ వెజ్ షాప్ — 4+ సంవత్సరాలుగా పరిశుభ్రమైన, తాజా చికెన్, లైవ్ చేపలు, రొయ్యలు & మటన్ అందిస్తున్నాము.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mb-7">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-tealbrand-dark hover:bg-cream font-extrabold px-7 py-3.5 rounded-full shadow-xl transition-all active:scale-95">
+                            <span data-i18n="ctaOrder">ఇప్పుడే ఆర్డర్ చేయండి</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#bulk-orders" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-crimsonbrand hover:bg-crimsonbrand-dark border border-crimsonbrand-rose/50 text-white font-extrabold px-7 py-3.5 rounded-full shadow-xl transition-all active:scale-95">
+                            <span>🎉</span>
+                            <span data-i18n="ctaBulk">Bulk Order Estimate</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-bold text-teal-50">
+                        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20">🏆 4+ Years Trusted</span>
+                        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20">✓ 100% Hygienic & Halal</span>
+                        <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20">📍 Vasili Local Favorite</span>
+                    </div>
+                </div>
+
+                <!-- Right Floating Circular Logo Spotlight -->
+                <div class="lg:col-span-5 flex justify-center relative py-4">
+                    <!-- Floating Pill 1 -->
+                    <div class="hidden sm:flex animate-float absolute top-2 left-0 lg:-left-6 bg-white/95 text-ink rounded-2xl px-3.5 py-2.5 shadow-xl border border-tealbrand/20 items-center gap-2 z-20">
+                        <span class="text-xl">🐟</span>
+                        <div class="text-left">
+                            <div class="text-xs font-extrabold text-tealbrand-dark">చేపలు & రొయ్యలు</div>
+                            <div class="text-[10px] text-gray-500 font-semibold">Live & Fresh Daily</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Pill 2 -->
+                    <div class="hidden sm:flex animate-float-delay absolute bottom-2 right-0 lg:-right-4 bg-white/95 text-ink rounded-2xl px-3.5 py-2.5 shadow-xl border border-crimsonbrand/20 items-center gap-2 z-20">
+                        <span class="text-xl">🍗</span>
+                        <div class="text-left">
+                            <div class="text-xs font-extrabold text-crimsonbrand">100% Halal Cuts</div>
+                            <div class="text-[10px] text-gray-500 font-semibold">Hygienic Fresh Meat</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Rotating Halo Emblem -->
+                    <div class="relative z-10 animate-float flex flex-col items-center">
+                        <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 shadow-2xl">
+                            <div class="logo-halo-ring absolute inset-0 rounded-full"></div>
+                            <div class="relative w-full h-full rounded-full bg-white p-1 overflow-hidden shadow-inner">
+                                <img src="ss-logo.png" alt="SS చికెన్ & ఫిష్ సెంటర్ Official Logo" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <!-- Exact Inline SVG Recreation of Attached Circular Logo -->
+                                <div class="hidden w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
+                                    <svg class="ss-exact-logo w-full h-full" viewBox="0 0 240 240" aria-label="SS చికెన్ & ఫిష్ సెంటర్ Logo"></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 bg-white/15 backdrop-blur-md border border-white/25 rounded-full px-5 py-1.5 text-xs sm:text-sm font-extrabold text-white shadow-lg">
+                            ప్రొ. షబ్బీర్ బాషా • వాసిలి
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MARQUEE ANNOUNCEMENT BANNER ==================== -->
+    <div class="bg-ink text-crimsonbrand-rose py-2.5 overflow-hidden border-y border-tealbrand/30">
+        <div class="animate-marquee text-xs sm:text-sm font-bold tracking-wide">
+            <span class="mx-6">✨ బిస్మిల్లా! Fresh Daily Cuts • Live Fish • Tiger Prawns • Bulk Orders: +91 8919088868 • Bombay Road, Vasili</span>
+            <span class="mx-6">✨ బిస్మిల్లా! Fresh Daily Cuts • Live Fish • Tiger Prawns • Bulk Orders: +91 8919088868 • Bombay Road, Vasili</span>
+            <span class="mx-6">✨ బిస్మిల్లా! Fresh Daily Cuts • Live Fish • Tiger Prawns • Bulk Orders: +91 8919088868 • Bombay Road, Vasili</span>
+            <span class="mx-6">✨ బిస్మిల్లా! Fresh Daily Cuts • Live Fish • Tiger Prawns • Bulk Orders: +91 8919088868 • Bombay Road, Vasili</span>
+        </div>
+    </div>
+
+    <!-- ==================== LIVE INTERACTIVE MENU ==================== -->
+    <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-crimsonbrand" data-i18n="menuEyebrow">రోజువారీ తాజా మెనూ</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-0.5" data-i18n="menuTitle">మీకు కావలసిన తాజా కట్ ఎంచుకోండి</h2>
+                <p class="text-xs text-tealbrand-dark font-semibold mt-1" data-i18n="priceNote">తాజా రోజువారీ రేట్ల కోసం WhatsApp ద్వారా ఆర్డర్ చేయండి.</p>
+            </div>
+
+            <!-- Live Search -->
+            <div class="relative w-full md:w-80">
+                <svg class="w-5 h-5 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input id="searchInput" type="text" placeholder="చికెన్, మటన్, కొర్రమీను, రొయ్యలు..." oninput="handleSearch(this.value)" class="w-full pl-11 pr-9 py-2.5 bg-white border border-tealbrand/25 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-tealbrand/30 focus:border-tealbrand shadow-sm">
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-crimsonbrand p-1" aria-label="Clear search">✕</button>
+            </div>
+        </div>
+
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <div id="emptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-gray-200 mt-4">
+            <div class="text-5xl mb-3">🍽️</div>
+            <h3 class="text-lg font-bold text-ink" data-i18n="noItems">ఏ ఐటమ్స్ దొరకలేదు</h3>
+            <p class="text-sm text-gray-500 mt-1" data-i18n="noItemsSub">సెర్చ్ లేదా కేటగిరీ మార్చి మళ్ళీ ప్రయత్నించండి.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-full bg-tealbrand text-white text-sm font-bold hover:bg-tealbrand-dark transition-colors">అన్నీ చూపించు</button>
+        </div>
+    </section>
+
+    <!-- ==================== BUILD YOUR OWN FAMILY FEAST ==================== -->
+    <section id="combo-builder" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 reveal">
+        <div class="bg-gradient-to-br from-tealbrand-dark via-tealbrand to-ink rounded-3xl p-5 sm:p-8 text-white shadow-2xl border border-tealbrand/40">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-5 border-b border-white/15">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-crimsonbrand text-white px-3 py-1 rounded-full mb-2">✨ Family Selection</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="comboTitle">మీ ఫ్యామిలీ ఫీస్ట్ లిస్ట్ తయారు చేయండి</h2>
+                    <p class="text-teal-100 text-xs sm:text-sm mt-1" data-i18n="comboSub">1 చికెన్ + 1 చేపలు/రొయ్యలు + 1 గుడ్లు/స్పైసెస్ ఎంచుకుని ఒకేసారి WhatsApp లో ఆర్డర్ చేయండి!</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-5 py-3 text-center shrink-0">
+                    <div class="text-xs font-bold text-teal-100">Custom Bundle</div>
+                    <div class="text-lg font-extrabold text-crimsonbrand-rose">Fresh Cut To Order</div>
+                    <div class="text-[11px] text-emerald-300 font-bold">100% Hygienic &amp; Halal</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <span class="w-6 h-6 rounded-full bg-crimsonbrand text-white text-xs font-extrabold flex items-center justify-center">1</span>
+                        <label class="text-sm font-bold" data-i18n="comboStep1">చికెన్ ఎంచుకోండి (1 kg)</label>
+                    </div>
+                    <select id="comboChicken" class="w-full bg-white text-ink text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-crimsonbrand-rose"></select>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <span class="w-6 h-6 rounded-full bg-tealbrand-soft text-tealbrand-dark text-xs font-extrabold flex items-center justify-center">2</span>
+                        <label class="text-sm font-bold" data-i18n="comboStep2">చేపలు / రొయ్యలు (500g)</label>
+                    </div>
+                    <select id="comboFishPrawns" class="w-full bg-white text-ink text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-crimsonbrand-rose"></select>
+                </div>
+                <div class="bg-white/10 border border-white/15 rounded-2xl p-4">
+                    <div class="flex items-center gap-2 mb-2.5">
+                        <span class="w-6 h-6 rounded-full bg-crimsonbrand-rose text-ink text-xs font-extrabold flex items-center justify-center">3</span>
+                        <label class="text-sm font-bold" data-i18n="comboStep3">గుడ్లు / స్పైసెస్</label>
+                    </div>
+                    <select id="comboAddon" class="w-full bg-white text-ink text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-crimsonbrand-rose"></select>
+                </div>
+            </div>
+
+            <div class="flex justify-center md:justify-end">
+                <button onclick="addComboToCart()" class="w-full md:w-auto px-8 py-3.5 rounded-full bg-crimsonbrand hover:bg-crimsonbrand-dark text-white font-extrabold text-sm sm:text-base shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <span>🎁</span>
+                    <span data-i18n="addComboBtn">కాంబో లిస్ట్‌లో జోడించండి</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BULK & FUNCTION ORDER CALCULATOR ==================== -->
+    <section id="bulk-orders" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 reveal">
+        <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-tealbrand/20">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-crimsonbrand-soft text-crimsonbrand text-xs font-extrabold mb-3">
+                        🎊 BULK &amp; FUNCTION ORDERS
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-ink leading-tight" data-i18n="bulkTitle">
+                        వివాహాలు &amp; ఫంక్షన్లకు బల్క్ ఆర్డర్లు!
+                    </h2>
+                    <p class="text-sm text-tealbrand-dark font-bold mt-2" data-i18n="bulkSub">
+                        పెద్ద ఆర్డర్‌లకు ప్రత్యేక ఏర్పాట్లు &amp; తాజా సప్లై.
+                    </p>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-3 leading-relaxed">
+                        బొంబాయి రోడ్, వాసిలి మరియు చుట్టుపక్కల గ్రామాలకు వివాహాలు, ఫంక్షన్లు, పుట్టినరోజు పార్టీలు &amp; క్యాటరింగ్ కోసం తాజా చికెన్, లైవ్ చేపలు, రొయ్యలు మరియు మటన్ సప్లై.
+                    </p>
+                    <div class="mt-5 p-4 rounded-2xl bg-tealbrand-soft border border-tealbrand/20 flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-tealbrand text-white flex items-center justify-center text-xl shrink-0">📞</div>
+                        <div>
+                            <div class="text-[11px] font-bold text-tealbrand-dark uppercase">Bulk &amp; Orders WhatsApp</div>
+                            <a href="tel:+918919088868" class="text-lg font-extrabold text-ink hover:text-tealbrand">+91 8919088868</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-cream rounded-2xl p-5 border border-gray-200 space-y-4">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-ink mb-1.5">Event Type / కార్యక్రమం</label>
+                            <select id="bulkEventType" onchange="updateBulkEstimate()" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-tealbrand">
+                                <option value="Wedding / వివాహం">Wedding / వివాహం</option>
+                                <option value="Function / ఫంక్షన్">Function / ఫంక్షన్</option>
+                                <option value="Birthday Party / పార్టీ">Birthday Party / పార్టీ</option>
+                                <option value="Hotel / Catering">Hotel / Catering</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-ink mb-1.5">Item Mix / ఐటమ్స్</label>
+                            <select id="bulkMix" onchange="updateBulkEstimate()" class="w-full bg-white border border-gray-300 rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-tealbrand">
+                                <option value="Chicken Special">Chicken Special (చికెన్)</option>
+                                <option value="Chicken + Fish/Prawns">Chicken + Fish/Prawns</option>
+                                <option value="Chicken + Mutton Grand">Chicken + Mutton Grand</option>
+                                <option value="All-In-One Feast">Chicken + Mutton + Fish</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-extrabold text-ink mb-1.5">
+                            <span>Guests / అతిథుల సంఖ్య</span>
+                            <span class="text-tealbrand text-sm" id="bulkGuestLabel">100 Guests</span>
+                        </div>
+                        <input id="bulkGuests" type="range" min="25" max="500" step="25" value="100" oninput="updateBulkEstimate()" class="w-full accent-tealbrand cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-gray-400 font-semibold"><span>25</span><span>250</span><span>500+</span></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-center bg-white rounded-xl p-3 border border-gray-200">
+                        <div>
+                            <div class="text-[10px] text-gray-500 font-bold">Est. Quantity Needed</div>
+                            <div class="text-base font-extrabold text-ink" id="bulkWeight">~25 kg</div>
+                        </div>
+                        <div class="border-l border-gray-200">
+                            <div class="text-[10px] text-gray-500 font-bold">Service Guarantee</div>
+                            <div class="text-base font-extrabold text-tealbrand">Fresh &amp; On-Time</div>
+                        </div>
+                    </div>
+
+                    <button onclick="sendBulkWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                        <span>💬</span>
+                        <span data-i18n="bulkWaBtn">Send Bulk Inquiry on WhatsApp (+91 8919088868)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT, MISSION & PROPRIETOR ==================== -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-tealbrand">SS Chicken & Fish Center • Vasili</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1" data-i18n="aboutTitle">మా వారసత్వం, లక్ష్యం & దృష్టి</h2>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-5">
+            <div class="md:col-span-7 bg-white rounded-3xl p-6 border border-tealbrand/15 shadow-sm">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tealbrand-soft text-tealbrand-dark text-xs font-extrabold mb-3">
+                    🏆 4+ Years of Quality Service
+                </div>
+                <h3 class="text-xl font-extrabold text-ink mb-2">బొంబాయి రోడ్, వాసిలి లోని మీ స్థానిక నాన్ వెజ్ షాప్</h3>
+                <p class="text-sm text-gray-700 leading-relaxed">
+                    మేము 4 సంవత్సరాలకు పైగా నాణ్యత, పరిశుభ్రమైన మరియు తాజా చికెన్, లైవ్ చేపలు, రొయ్యలు & మటన్‌తో వాసిలి ప్రజలకు సగర్వంగా సేవ చేస్తున్నాము.
+                </p>
+                <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                    Proudly serving Bombay Highway Road, Vasili (Nellore District) with top-quality, hygienic, and 100% halal fresh meat and seafood.
+                </p>
+            </div>
+
+            <div id="contact" class="md:col-span-5 bg-gradient-to-br from-crimsonbrand to-crimsonbrand-dark text-white rounded-3xl p-6 shadow-xl flex flex-col justify-between">
+                <div>
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full mb-3">Proprietor / ప్రొ.</span>
+                    <h3 class="text-2xl font-extrabold">షబ్బీర్ బాషా</h3>
+                    <p class="text-sm text-rose-100 font-semibold">Shabbeer Basha</p>
+                    <p class="text-xs text-rose-100/90 mt-2">📍 Bombay Highway Road, Vasili, Nellore Dist.</p>
+                </div>
+                <div class="mt-5 grid grid-cols-2 gap-2.5">
+                    <a href="tel:9440935307" class="py-2.5 rounded-xl bg-white text-crimsonbrand font-extrabold text-xs text-center shadow-md hover:bg-cream transition-colors">
+                        📞 9440935307
+                    </a>
+                    <a href="https://wa.me/918919088868?text=Hi%20SS%20Chicken%20%26%20Fish%20Center%20(Vasili)!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs text-center shadow-md transition-colors">
+                        💬 WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-6 bg-tealbrand-soft rounded-3xl p-6 border border-tealbrand/20">
+                <div class="text-2xl mb-2">🎯</div>
+                <h3 class="text-lg font-extrabold text-tealbrand-dark mb-1.5">మా లక్ష్యం (Mission)</h3>
+                <p class="text-sm text-ink leading-relaxed font-medium">
+                    అందుబాటులో ఉన్న అత్యంత నాణ్యమైన, తాజా మరియు పరిశుభ్రమైన నాన్ వెజ్ ఉత్పత్తులను ప్రతి ఇంటికీ అందించడమే మా లక్ష్యం.
+                </p>
+            </div>
+
+            <div class="md:col-span-6 bg-crimsonbrand-soft rounded-3xl p-6 border border-crimsonbrand/20">
+                <div class="text-2xl mb-2">🌟</div>
+                <h3 class="text-lg font-extrabold text-crimsonbrand mb-1.5">మా దృష్టి (Vision)</h3>
+                <p class="text-sm text-ink leading-relaxed font-medium">
+                    వాసిలి మరియు నెల్లూరు ప్రాంతంలో తాజా, అధిక-నాణ్యత నాన్ వెజ్ ఉత్పత్తులను అందించే ప్రముఖ షాప్‌గా గుర్తించబడాలనేది మా దృష్టి.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-ink text-gray-300 pt-10 pb-24 md:pb-8 mt-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-crimsonbrand-rose bg-white shrink-0">
+                    <img src="ss-logo.png" alt="SS Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                    <svg class="ss-exact-logo hidden w-full h-full" viewBox="0 0 240 240" aria-label="SS చికెన్ & ఫిష్ సెంటర్ Logo"></svg>
+                </div>
+                <span class="font-extrabold text-white text-base">SS చికెన్ & ఫిష్ సెంటర్ • వాసిలి</span>
+            </div>
+            <p class="text-xs text-gray-400">Bombay Highway Road, Vasili, Nellore District • Daily 8:00 AM – 12:30 PM &amp; 5:00 PM – 7:00 PM</p>
+            <p class="text-xs text-gray-300 mt-1.5">Orders & Bulk: <a href="tel:+918919088868" class="text-crimsonbrand-rose font-bold">+91 8919088868</a> • ప్రొ. షబ్బీర్ బాషా: <a href="tel:9440935307" class="text-white font-bold">9440935307</a></p>
+            <p class="text-[11px] text-gray-500 mt-3">© 2026 SS Chicken & Fish Center, Vasili. ఇంటి ఇంటిలో SS చికెన్ & ఫిష్!</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MOBILE FLOATING CART BAR ==================== -->
+    <div id="mobileCartBar" class="hidden md:hidden fixed bottom-3 left-3 right-3 z-40">
+        <button onclick="toggleCart(true)" class="w-full bg-gradient-to-r from-tealbrand to-crimsonbrand text-white rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between active:scale-[0.98] transition-transform">
+            <div class="flex items-center gap-2.5">
+                <span class="bg-white text-crimsonbrand font-extrabold text-xs px-2.5 py-0.5 rounded-lg" id="mobBarCount">0 items</span>
+                <span class="font-bold text-xs text-white/90">Selected</span>
+            </div>
+            <span class="font-extrabold text-sm">ఆర్డర్ లిస్ట్ చూడండి →</span>
+        </button>
+    </div>
+
+    <!-- ==================== FLOATING WHATSAPP ==================== -->
+    <a href="https://wa.me/918919088868?text=Hi%20SS%20Chicken%20%26%20Fish%20Center%20(Vasili)!%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="fixed bottom-20 md:bottom-6 right-4 z-30 p-3.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl hover:scale-105 transition-all" aria-label="WhatsApp Chat">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.23-1.63a11.92 11.92 0 005.83 1.5h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.43zM12.07 21.84h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.85 9.85 0 01-1.51-5.27c0-5.44 4.43-9.87 9.87-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 012.89 6.98c0 5.44-4.43 9.86-9.88 9.86zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.21 5.08 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+    </a>
+
+    <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+    <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-ink/60 backdrop-blur-sm"></div>
+        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col animate-slide-in">
+            <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-tealbrand-dark to-tealbrand text-white">
+                <div class="flex items-center gap-2">
+                    <h3 class="text-lg font-extrabold">మీ ఆర్డర్ లిస్ట్ (Order List)</h3>
+                    <span id="drawerCartCount" class="text-xs font-extrabold bg-crimsonbrand-rose text-ink px-2 py-0.5 rounded-full">0</span>
+                </div>
+                <button onclick="toggleCart(false)" class="p-1.5 rounded-full hover:bg-white/20" aria-label="Close Cart">✕</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+                <div id="cartItemsList" class="space-y-3"></div>
+
+                <div id="emptyCartMsg" class="text-center py-12">
+                    <div class="text-5xl mb-2">🛒</div>
+                    <p class="font-bold text-ink">మీ ఆర్డర్ లిస్ట్ ఖాళీగా ఉంది</p>
+                    <p class="text-xs text-gray-500 mt-1 mb-4">చికెన్, చేపలు, రొయ్యలు, మటన్ లేదా కాంబో జోడించండి.</p>
+                    <button onclick="toggleCart(false)" class="px-5 py-2 rounded-full bg-tealbrand text-white text-xs font-bold">మెనూ చూడండి</button>
+                </div>
+
+                <div id="cartCheckoutForm" class="hidden space-y-3 pt-3 border-t border-gray-200">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="setOrderMode('Home Delivery')" data-mode="Home Delivery" class="mode-btn py-2 rounded-xl text-xs font-bold border-2 border-tealbrand bg-tealbrand-soft text-tealbrand-dark">🛵 Home Delivery</button>
+                        <button type="button" onclick="setOrderMode('Store Pickup')" data-mode="Store Pickup" class="mode-btn py-2 rounded-xl text-xs font-semibold border border-gray-200 text-gray-700">🏪 Store Pickup</button>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">Preferred Time Slot</label>
+                        <select id="deliverySlot" class="w-full px-3 py-2 text-xs font-semibold border border-gray-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand">
+                            <option value="ASAP (30–45 mins)">ASAP (30–45 mins)</option>
+                            <option value="Morning (8:00 AM – 12:30 PM)">Morning (8:00 AM – 12:30 PM)</option>
+                            <option value="Evening (5:00 PM – 7:00 PM)">Evening (5:00 PM – 7:00 PM)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">Send Order To</label>
+                        <select id="waRecipient" class="w-full px-3 py-2 text-xs font-semibold border border-gray-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand">
+                            <option value="918919088868">Main Orders &amp; Bulk (+91 8919088868)</option>
+                            <option value="919440935307">Proprietor - Shabbeer Basha (9440935307)</option>
+                        </select>
+                    </div>
+
+                    <input id="custName" type="text" placeholder="మీ పేరు (Full Name) *" class="w-full px-3 py-2 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand">
+                    <input id="custPhone" type="tel" placeholder="మొబైల్ నంబర్ (Phone) *" class="w-full px-3 py-2 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand">
+                    <textarea id="custAddr" rows="2" placeholder="వాసిలి / ఏరియా & చిరునామా *" class="w-full px-3 py-2 text-xs border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-tealbrand resize-none"></textarea>
+                    <p id="formErr" class="hidden text-xs font-bold text-crimsonbrand bg-crimsonbrand-soft border border-crimsonbrand/25 rounded-lg px-3 py-1.5">దయచేసి పేరు, మొబైల్ నంబర్ మరియు చిరునామా నమోదు చేయండి.</p>
+                </div>
+            </div>
+
+            <div id="cartFooter" class="hidden border-t border-gray-200 bg-cream px-5 py-4 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-bold text-tealbrand-dark bg-tealbrand-soft rounded-xl px-3 py-2">
+                    <span>✓ Live daily rate confirmed on WhatsApp</span>
+                    <span id="sumCount" class="font-extrabold">0 items</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                    <span>💬</span><span>Send Order on WhatsApp</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeModal()" class="absolute inset-0 bg-ink/70 backdrop-blur-sm"></div>
+        <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center animate-pop-in">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-3">✓</div>
+            <h3 class="text-lg font-extrabold text-ink">WhatsApp Order Ready!</h3>
+            <p class="text-xs text-gray-600 mt-1">మీ ఆర్డర్ వివరాలు WhatsApp లో ఓపెన్ అయ్యాయి. దయచేసి <strong>Send</strong> నొక్కండి.</p>
+            <div id="modalOrderId" class="mt-3 inline-block px-3 py-1 rounded-full bg-tealbrand-soft text-tealbrand-dark text-xs font-extrabold border border-tealbrand/20"></div>
+            <div class="mt-5 grid grid-cols-2 gap-2">
+                <button onclick="copyOrderText()" class="py-2.5 rounded-xl bg-gray-100 text-ink font-bold text-xs hover:bg-gray-200">Copy Text</button>
+                <button onclick="reopenWa()" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-700">Open WhatsApp</button>
+            </div>
+            <button onclick="closeModal()" class="mt-3 text-xs font-semibold text-gray-400 hover:text-gray-700">Close</button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-ink text-white px-4 py-2.5 rounded-full shadow-2xl text-xs font-bold">
+        <span class="text-emerald-400">✓</span>
+        <span id="toastText">Added</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        const I18N = {
+            te: {
+                brandName: `SS <span class="text-tealbrand">చికెన్</span> & <span class="text-crimsonbrand">ఫిష్</span> సెంటర్`,
+                brandLoc: "బిస్మిల్లా • Bombay Road, Vasili",
+                navMenu: "మెనూ", navCombos: "కాంబోస్", navBulk: "బల్క్ ఆర్డర్లు", navAbout: "మా గురించి", navContact: "సంప్రదించండి", navOrderList: "ఆర్డర్ లిస్ట్",
+                blessing: "బిస్మిల్లా",
+                shopStatus: "తెరిచి ఉంది • 8:00 AM – 12:30 PM & 5:00 PM – 7:00 PM",
+                heroTitle: `ఇంటి ఇంటిలో <span class="text-crimsonbrand-rose">SS చికెన్ & ఫిష్!</span>`,
+                heroTagline: "Fresh Chicken, Live Fish, Prawns & Mutton in Vasili",
+                heroDesc: "బొంబాయి హైవే రోడ్, వాసిలి (నెల్లూరు జిల్లా) లోని మీ విశ్వసనీయ నాన్ వెజ్ షాప్ — 4+ సంవత్సరాలుగా పరిశుభ్రమైన, తాజా చికెన్, లైవ్ చేపలు, రొయ్యలు & మటన్ అందిస్తున్నాము.",
+                ctaOrder: "ఇప్పుడే ఆర్డర్ చేయండి", ctaBulk: "Bulk Order Inquiry",
+                menuEyebrow: "రోజువారీ తాజా మెనూ", menuTitle: "మీకు కావలసిన తాజా కట్ ఎంచుకోండి",
+                priceNote: "తాజా రోజువారీ రేట్ల కోసం WhatsApp ద్వారా ఆర్డర్ చేయండి.",
+                noItems: "ఏ ఐటమ్స్ దొరకలేదు", noItemsSub: "సెర్చ్ లేదా కేటగిరీ మార్చి మళ్ళీ ప్రయత్నించండి.",
+                comboTitle: "మీ ఫ్యామిలీ ఫీస్ట్ లిస్ట్ తయారు చేయండి",
+                comboSub: "1 చికెన్ + 1 చేపలు/రొయ్యలు + 1 గుడ్లు/స్పైసెస్ ఎంచుకుని ఒకేసారి WhatsApp లో ఆర్డర్ చేయండి!",
+                comboStep1: "చికెన్ ఎంచుకోండి (1 kg)", comboStep2: "చేపలు / రొయ్యలు (500g)", comboStep3: "గుడ్లు / స్పైసెస్",
+                addComboBtn: "కాంబో లిస్ట్‌లో జోడించండి",
+                bulkTitle: "వివాహాలు & ఫంక్షన్లకు బల్క్ ఆర్డర్లు!", bulkSub: "పెద్ద ఆర్డర్‌లకు ప్రత్యేక ఏర్పాట్లు & తాజా సప్లై.",
+                bulkWaBtn: "Send Bulk Inquiry on WhatsApp (+91 8919088868)",
+                aboutTitle: "మా వారసత్వం, లక్ష్యం & దృష్టి",
+                cats: [
+                    { id: 'all', label: 'అన్నీ' },
+                    { id: 'chicken', label: 'చికెన్' },
+                    { id: 'seafood', label: 'చేపలు & రొయ్యలు' },
+                    { id: 'mutton', label: 'మటన్' },
+                    { id: 'eggs', label: 'గుడ్లు & స్పెషల్స్' }
+                ]
+            },
+            en: {
+                brandName: `SS <span class="text-tealbrand">Chicken</span> & <span class="text-crimsonbrand">Fish</span> Center`,
+                brandLoc: "Bismillah • Bombay Road, Vasili",
+                navMenu: "Menu", navCombos: "Combos", navBulk: "Bulk Orders", navAbout: "About", navContact: "Contact", navOrderList: "Order List",
+                blessing: "Bismillah",
+                shopStatus: "Open Now • 8:00 AM – 12:30 PM & 5:00 PM – 7:00 PM",
+                heroTitle: `Fresh Chicken, <span class="text-crimsonbrand-rose">Live Fish & Prawns</span> in Vasili`,
+                heroTagline: "ఇంటి ఇంటిలో SS చికెన్ & ఫిష్!",
+                heroDesc: "Your trusted local non-veg shop on Bombay Highway Road, Vasili (Nellore District) — serving fresh, hygienic, 100% halal chicken, live fish, prawns & mutton for over 4 years.",
+                ctaOrder: "Order Fresh Now", ctaBulk: "Bulk Order Inquiry",
+                menuEyebrow: "Daily Fresh Menu", menuTitle: "Choose Your Fresh Cut",
+                priceNote: "Confirm fresh daily availability & orders directly on WhatsApp.",
+                noItems: "No items found", noItemsSub: "Try clearing your search or switching categories.",
+                comboTitle: "Build Your Family Feast List",
+                comboSub: "Pick 1 Chicken + 1 Fish/Prawns + 1 Add-on and send your custom bundle on WhatsApp!",
+                comboStep1: "Choose Chicken (1 kg)", comboStep2: "Fish / Prawns (500g)", comboStep3: "Eggs / Spices",
+                addComboBtn: "Add Combo to List",
+                bulkTitle: "Bulk & Function Orders!", bulkSub: "Fresh, hygienic bulk supply arranged on time for weddings & events.",
+                bulkWaBtn: "Send Bulk Inquiry on WhatsApp (+91 8919088868)",
+                aboutTitle: "Our Heritage, Mission & Vision",
+                cats: [
+                    { id: 'all', label: 'All' },
+                    { id: 'chicken', label: 'Fresh Chicken' },
+                    { id: 'seafood', label: 'Live Fish & Prawns' },
+                    { id: 'mutton', label: 'Fresh Mutton' },
+                    { id: 'eggs', label: 'Eggs & Specials' }
+                ]
+            }
+        };
+
+        const PRODUCTS = [
+            { id: 'chk-curry', cat: 'chicken', te: 'చికెన్ కర్రీ కట్', en: 'Chicken Curry Cut', emoji: '🍗', bg: 'from-rose-50 to-red-100', badge: 'Bestseller', cuts: ['Curry Cut', 'Biryani Cut', 'Skinless'] },
+            { id: 'chk-skinless', cat: 'chicken', te: 'చికెన్ స్కిన్‌లెస్', en: 'Chicken Skinless', emoji: '🍖', bg: 'from-amber-50 to-rose-50', badge: 'Fresh', cuts: ['Curry Cut', 'Small Fry Pieces'] },
+            { id: 'chk-boneless', cat: 'chicken', te: 'చికెన్ బోన్‌లెస్', en: 'Chicken Boneless', emoji: '🥩', bg: 'from-red-50 to-orange-50', badge: 'Lean', cuts: ['Boneless Cubes', 'Strips', 'Fillets'] },
+            { id: 'chk-lollipop', cat: 'chicken', te: 'చికెన్ లాలీపాప్', en: 'Chicken Lollipops', emoji: '🍢', bg: 'from-rose-100 to-amber-50', badge: 'Party Hit', cuts: ['Frenched Cut', 'Spicy Cut'] },
+            { id: 'chk-nati', cat: 'chicken', te: 'నాటు కోడి', en: 'Country Chicken (Nati)', emoji: '🐓', bg: 'from-yellow-50 to-amber-100', badge: 'Farm Fresh', cuts: ['Curry Cut With Skin', 'Biryani Cut'] },
+            { id: 'fish-koramenu', cat: 'seafood', te: 'కొర్రమీను (Koramenu)', en: 'Koramenu (Murrel Fish)', emoji: '🐟', bg: 'from-teal-50 to-cyan-100', badge: 'Live Fav', cuts: ['Cleaned & Gutted', 'Curry Cut Steaks'] },
+            { id: 'fish-rohu', cat: 'seafood', te: 'రోహు చేపలు', en: 'Fresh Rohu Fish', emoji: '🐠', bg: 'from-cyan-50 to-teal-50', badge: 'Bestseller', cuts: ['Curry Cut', 'Cleaned & Gutted'] },
+            { id: 'fish-katla', cat: 'seafood', te: 'కట్ల చేపలు', en: 'Fresh Katla Fish', emoji: '🐡', bg: 'from-teal-100 to-emerald-50', badge: 'Live Fish', cuts: ['Bengali Cut', 'Fry Slices'] },
+            { id: 'sea-prawns', cat: 'seafood', te: 'రొయ్యలు (Tiger Prawns)', en: 'Fresh Tiger Prawns', emoji: '🦐', bg: 'from-amber-50 to-teal-50', badge: 'Bestseller', cuts: ['Cleaned & Deveined', 'Tail-On'] },
+            { id: 'mut-curry', cat: 'mutton', te: 'మటన్ కర్రీ కట్', en: 'Mutton Bone-in Curry Cut', emoji: '🥩', bg: 'from-red-100 to-rose-100', badge: 'Tender', cuts: ['Curry Cut', 'Biryani Cut'] },
+            { id: 'mut-keema', cat: 'mutton', te: 'మటన్ కీమా', en: 'Fresh Mutton Keema', emoji: '🥣', bg: 'from-amber-50 to-red-50', badge: 'Fine Mince', cuts: ['Fine Mince', 'Coarse Mince'] },
+            { id: 'egg-farm', cat: 'eggs', te: 'ఫామ్ కోడిగుడ్లు (ట్రే)', en: 'Farm Fresh Eggs', emoji: '🥚', bg: 'from-slate-50 to-amber-50', badge: 'Daily', isFixed: true, units: [{ label: '12 pcs' }, { label: '30 pcs Tray' }] },
+            { id: 'egg-nati', cat: 'eggs', te: 'నాటు కోడిగుడ్లు', en: 'Country Eggs (Nati)', emoji: '🐣', bg: 'from-amber-50 to-yellow-100', badge: 'Organic', isFixed: true, units: [{ label: '6 pcs' }, { label: '12 pcs' }] },
+            { id: 'spice-masala', cat: 'eggs', te: 'చికెన్ / ఫిష్ మసాలా', en: 'Fresh Spice Mix Pack', emoji: '🌶️', bg: 'from-rose-50 to-orange-100', badge: 'Add-on', isFixed: true, units: [{ label: '1 Pack (100g)' }] }
+        ];
+
+        const WEIGHTS = [{ label: '500g' }, { label: '1 kg' }, { label: '2 kg' }];
+
+        let lang = 'te';
+        let activeCat = 'all';
+        let onlyFavs = false;
+        let searchTerm = '';
+        let favorites = JSON.parse(localStorage.getItem('ss_vasili_favs') || '[]');
+        let selections = {};
+        let cart = {};
+        let orderMode = 'Home Delivery';
+        let lastWaUrl = '';
+        let lastReceiptText = '';
+        let toastTimer = null;
+
+        PRODUCTS.forEach(p => { selections[p.id] = { wIdx: 0, cut: (p.cuts && p.cuts[0]) ? p.cuts[0] : 'Standard' }; });
+        const fmt = n => '~₹' + Math.round(n).toLocaleString('en-IN');
+
+        function toggleLanguage() {
+            lang = lang === 'te' ? 'en' : 'te';
+            document.getElementById('langTe').className = lang === 'te' ? 'text-tealbrand' : 'text-gray-400';
+            document.getElementById('langEn').className = lang === 'en' ? 'text-crimsonbrand' : 'text-gray-400';
+            const dict = I18N[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k]) el.innerHTML = dict[k];
+            });
+            renderTabs();
+            renderProducts();
+        }
+
+        function renderTabs() {
+            document.getElementById('categoryTabs').innerHTML = I18N[lang].cats.map(c => `
+                <button onclick="setCat('${c.id}')" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all ${
+                    activeCat === c.id && !onlyFavs
+                        ? 'bg-tealbrand text-white shadow-md'
+                        : 'bg-white text-ink border border-gray-200 hover:border-tealbrand'
+                }">${c.label}</button>
+            `).join('');
+        }
+
+        function setCat(id) { activeCat = id; onlyFavs = false; renderTabs(); renderProducts(); }
+        function jumpToFavorites() { onlyFavs = true; renderTabs(); renderProducts(); document.getElementById('menu').scrollIntoView({ behavior: 'smooth' }); }
+
+        function handleSearch(v) {
+            searchTerm = v;
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', !v);
+            renderProducts();
+        }
+        function clearSearch() {
+            searchTerm = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderProducts();
+        }
+        function resetFilters() { clearSearch(); activeCat = 'all'; onlyFavs = false; renderTabs(); renderProducts(); }
+
+        function toggleFav(id) {
+            if (favorites.includes(id)) favorites = favorites.filter(x => x !== id);
+            else favorites.push(id);
+            localStorage.setItem('ss_vasili_favs', JSON.stringify(favorites));
+            document.getElementById('favCountBadge').textContent = favorites.length;
+            renderProducts();
+            showToast(favorites.includes(id) ? 'Saved to favorites ❤️' : 'Removed from favorites');
+        }
+
+        function getWeights(p) { return p.isFixed ? p.units : WEIGHTS; }
+        function getWeightLabel(p, idx) {
+            const w = getWeights(p)[idx] || getWeights(p)[0];
+            return w.label;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const empty = document.getElementById('emptyState');
+            const list = PRODUCTS.filter(p => {
+                if (onlyFavs && !favorites.includes(p.id)) return false;
+                if (!onlyFavs && activeCat !== 'all' && p.cat !== activeCat) return false;
+                if (searchTerm.trim()) {
+                    const q = searchTerm.toLowerCase();
+                    return p.en.toLowerCase().includes(q) || p.te.includes(q);
+                }
+                return true;
+            });
+
+            if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = list.map(p => {
+                const sel = selections[p.id];
+                const weights = getWeights(p);
+                const wLabel = getWeightLabel(p, sel.wIdx);
+                const isFav = favorites.includes(p.id);
+                const key = `${p.id}__${wLabel}__${sel.cut}`;
+                const inCart = cart[key];
+
+                return `
+                <article class="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all overflow-hidden flex flex-col">
+                    <div class="relative h-28 bg-gradient-to-br ${p.bg} flex items-center justify-center">
+                        <span class="text-5xl select-none transition-transform duration-300 hover:scale-110">${p.emoji}</span>
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/95 text-tealbrand-dark shadow-sm">${p.badge}</span>
+                        <button onclick="toggleFav('${p.id}')" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-sm hover:scale-110 transition-transform" aria-label="Favorite">${isFav ? '❤️' : '🤍'}</button>
+                    </div>
+                    <div class="p-3.5 flex-1 flex flex-col">
+                        <h3 class="font-extrabold text-ink text-sm sm:text-base leading-snug">${lang === 'te' ? p.te : p.en}</h3>
+                        <p class="text-[11px] text-tealbrand font-semibold">${lang === 'te' ? p.en : p.te}</p>
+
+                        <div class="flex flex-wrap gap-1 mt-2.5">
+                            ${weights.map((w, i) => `
+                                <button onclick="setW('${p.id}', ${i})" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition-all ${
+                                    sel.wIdx === i ? 'bg-tealbrand text-white shadow-sm' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                }">${w.label}</button>
+                            `).join('')}
+                        </div>
+
+                        ${p.cuts && p.cuts.length ? `
+                        <select onchange="setC('${p.id}', this.value)" class="mt-2 w-full text-[11px] font-semibold bg-cream border border-gray-200 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-tealbrand">
+                            ${p.cuts.map(c => `<option value="${c}" ${sel.cut === c ? 'selected' : ''}>Cut: ${c}</option>`).join('')}
+                        </select>
+                        ` : ''}
+
+                        <div class="mt-auto pt-4">
+                            ${inCart ? `
+                                <div class="flex items-center justify-between bg-crimsonbrand text-white rounded-xl overflow-hidden shadow-sm">
+                                    <button onclick="chgQty('${key}', -1)" class="px-4 py-2 font-extrabold hover:bg-crimsonbrand-dark transition-colors">−</button>
+                                    <span class="text-xs font-extrabold">${inCart.qty} in List</span>
+                                    <button onclick="chgQty('${key}', 1)" class="px-4 py-2 font-extrabold hover:bg-crimsonbrand-dark transition-colors">+</button>
+                                </div>
+                            ` : `
+                                <button onclick="addItem('${p.id}')" class="w-full py-2.5 rounded-xl bg-crimsonbrand hover:bg-crimsonbrand-dark text-white text-xs font-extrabold shadow-sm active:scale-95 transition-all">+ ADD TO ORDER</button>
+                            `}
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function setW(id, idx) { selections[id].wIdx = idx; renderProducts(); }
+        function setC(id, val) { selections[id].cut = val; renderProducts(); }
+
+        function addItem(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            const sel = selections[id];
+            const wLabel = getWeightLabel(p, sel.wIdx);
+            const key = `${p.id}__${wLabel}__${sel.cut}`;
+            if (cart[key]) cart[key].qty++;
+            else cart[key] = { name: `${p.te} (${p.en})`, weight: wLabel, cut: sel.cut, qty: 1, emoji: p.emoji };
+            bumpBadge();
+            showToast(`Added ${p.en}`);
+            updateCartUI();
+        }
+
+        function chgQty(key, d) {
+            if (!cart[key]) return;
+            cart[key].qty += d;
+            if (cart[key].qty <= 0) delete cart[key];
+            updateCartUI();
+        }
+
+        function bumpBadge() {
+            const b = document.getElementById('headerCartBadge');
+            b.classList.remove('animate-bump'); void b.offsetWidth; b.classList.add('animate-bump');
+        }
+
+        function initComboBuilder() {
+            const cSel = document.getElementById('comboChicken');
+            const fSel = document.getElementById('comboFishPrawns');
+            const aSel = document.getElementById('comboAddon');
+            cSel.innerHTML = PRODUCTS.filter(p => p.cat === 'chicken').map(p => `<option value="${p.id}">${p.emoji} ${p.te} (1 kg)</option>`).join('');
+            fSel.innerHTML = PRODUCTS.filter(p => p.cat === 'seafood').map(p => `<option value="${p.id}">${p.emoji} ${p.te} (500g)</option>`).join('');
+            aSel.innerHTML = PRODUCTS.filter(p => p.cat === 'eggs').map(p => `<option value="${p.id}">${p.emoji} ${p.te}</option>`).join('');
+        }
+
+        function addComboToCart() {
+            const cO = document.getElementById('comboChicken').selectedOptions[0];
+            const fO = document.getElementById('comboFishPrawns').selectedOptions[0];
+            const aO = document.getElementById('comboAddon').selectedOptions[0];
+            const key = `combo_${cO.value}_${fO.value}_${aO.value}`;
+            const desc = `${cO.text} + ${fO.text} + ${aO.text}`;
+            if (cart[key]) cart[key].qty++;
+            else cart[key] = { name: 'Family Feast Bundle', weight: 'Custom Pack', cut: desc, qty: 1, emoji: '🎁' };
+            bumpBadge();
+            showToast('Family Feast Bundle added! 🎉');
+            updateCartUI();
+        }
+
+        function updateBulkEstimate() {
+            const guests = +document.getElementById('bulkGuests').value;
+            const kg = Math.round(guests * 0.25);
+            document.getElementById('bulkGuestLabel').textContent = `${guests} Guests`;
+            document.getElementById('bulkWeight').textContent = `~${kg} kg`;
+        }
+
+        function sendBulkWhatsApp() {
+            const ev = document.getElementById('bulkEventType').value;
+            const mix = document.getElementById('bulkMix').value;
+            const guests = document.getElementById('bulkGuests').value;
+            const kg = document.getElementById('bulkWeight').textContent;
+            const msg = `*బిస్మిల్లా — SS CHICKEN & FISH CENTER BULK INQUIRY*\nEvent: ${ev}\nGuests: ${guests}\nItem Mix: ${mix}\nEst. Quantity: ${kg}\nLocation: Bombay Road, Vasili`;
+            window.open(`https://wa.me/918919088868?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        function setOrderMode(m) {
+            orderMode = m;
+            document.querySelectorAll('.mode-btn').forEach(b => {
+                b.className = b.dataset.mode === m
+                    ? 'mode-btn py-2 rounded-xl text-xs font-bold border-2 border-tealbrand bg-tealbrand-soft text-tealbrand-dark'
+                    : 'mode-btn py-2 rounded-xl text-xs font-semibold border border-gray-200 text-gray-700';
+            });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            renderProducts();
+            const items = Object.values(cart);
+            const count = items.reduce((s, i) => s + i.qty, 0);
+
+            document.getElementById('headerCartBadge').textContent = count;
+            document.getElementById('drawerCartCount').textContent = count;
+            document.getElementById('sumCount').textContent = `${count} item${count !== 1 ? 's' : ''}`;
+
+            const mob = document.getElementById('mobileCartBar');
+            mob.classList.toggle('hidden', count === 0);
+            document.getElementById('mobBarCount').textContent = `${count} item${count > 1 ? 's' : ''}`;
+
+            const hasItems = items.length > 0;
+            document.getElementById('emptyCartMsg').classList.toggle('hidden', hasItems);
+            document.getElementById('cartCheckoutForm').classList.toggle('hidden', !hasItems);
+            document.getElementById('cartFooter').classList.toggle('hidden', !hasItems);
+
+            if (!hasItems) { document.getElementById('cartItemsList').innerHTML = ''; return; }
+
+            document.getElementById('cartItemsList').innerHTML = Object.entries(cart).map(([k, i]) => `
+                <div class="flex items-start gap-2.5 bg-white border border-gray-200 rounded-2xl p-3">
+                    <div class="w-10 h-10 rounded-xl bg-cream flex items-center justify-center text-xl shrink-0">${i.emoji}</div>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-xs text-ink truncate">${i.name}</div>
+                        <div class="text-[10px] text-tealbrand font-medium">${i.weight} • ${i.cut}</div>
+                    </div>
+                    <div class="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                        <button onclick="chgQty('${k}', -1)" class="px-2 py-0.5 text-xs font-bold">−</button>
+                        <span class="px-1.5 text-xs font-bold">${i.qty}</span>
+                        <button onclick="chgQty('${k}', 1)" class="px-2 py-0.5 text-xs font-bold">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart(open) {
+            document.getElementById('cartOverlay').classList.toggle('hidden', !open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        function checkoutWhatsApp() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const addr = document.getElementById('custAddr').value.trim();
+            const slot = document.getElementById('deliverySlot').value;
+            const recip = document.getElementById('waRecipient').value;
+            const err = document.getElementById('formErr');
+
+            if (!name || !phone || !addr) { err.classList.remove('hidden'); return; }
+            err.classList.add('hidden');
+
+            const items = Object.values(cart);
+            const id = 'SSV-' + Math.floor(10000 + Math.random() * 90000);
+
+            lastReceiptText = [
+                `*బిస్మిల్లా — SS చికెన్ & ఫిష్ సెంటర్ (వాసిలి)*`,
+                `Order ID: #${id}`,
+                `-------------------------`,
+                ...items.map(i => `• ${i.name}\n  (${i.weight} | ${i.cut}) x ${i.qty}`),
+                `-------------------------`,
+                `Mode: ${orderMode}`,
+                `*Customer:* ${name}`,
+                `*Phone:* ${phone}`,
+                `*Address:* ${addr}`,
+                `*Slot:* ${slot}`
+            ].filter(Boolean).join('\n');
+
+            lastWaUrl = `https://wa.me/${recip}?text=${encodeURIComponent(lastReceiptText)}`;
+            window.open(lastWaUrl, '_blank', 'noopener,noreferrer');
+
+            document.getElementById('modalOrderId').textContent = `Order #${id}`;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function copyOrderText() {
+            const ta = document.createElement('textarea');
+            ta.value = lastReceiptText; document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); document.body.removeChild(ta);
+            showToast('Order text copied!');
+        }
+        function reopenWa() { if (lastWaUrl) window.open(lastWaUrl, '_blank', 'noopener,noreferrer'); }
+        function closeModal() { document.getElementById('confirmModal').classList.add('hidden'); }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toastText').textContent = msg;
+            t.classList.remove('hidden'); t.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2200);
+        }
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Render exact circular SVG logo recreation into all .ss-exact-logo slots
+        function renderExactSSLogos() {
+            document.querySelectorAll('.ss-exact-logo').forEach((svg, idx) => {
+                const topId = `ssTopArc_${idx}`;
+                const botId = `ssBotArc_${idx}`;
+                const fishId = `ssFishRing_${idx}`;
+                svg.innerHTML = `
+                    <defs>
+                        <linearGradient id="${fishId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#D81B60"/>
+                            <stop offset="50%" stop-color="#F48FB1"/>
+                            <stop offset="100%" stop-color="#9C27B0"/>
+                        </linearGradient>
+                        <path id="${topId}" d="M 30,122 A 90,90 0 1,1 210,122" fill="none"/>
+                        <path id="${botId}" d="M 28,124 A 92,92 0 0,0 212,124" fill="none"/>
+                    </defs>
+                    <circle cx="120" cy="120" r="118" fill="#FFFFFF"/>
+                    <!-- Outer Concentric Brand Rings -->
+                    <circle cx="120" cy="120" r="113" fill="none" stroke="#8E44AD" stroke-width="1.6"/>
+                    <circle cx="120" cy="120" r="109" fill="none" stroke="#C81E3A" stroke-width="1.6"/>
+                    <circle cx="120" cy="120" r="104" fill="none" stroke="#1E88E5" stroke-width="1.5"/>
+                    <!-- Curved Telugu Header Text -->
+                    <text font-family="'Noto Sans Telugu','Plus Jakarta Sans',sans-serif" font-weight="800" font-size="21" fill="#007A78" letter-spacing="0.4">
+                        <textPath href="#${topId}" startOffset="50%" text-anchor="middle">SS చికెన్ &amp; ఫిష్ సెంటర్</textPath>
+                    </text>
+                    <!-- Left & Right Four-Point Stars -->
+                    <path d="M24,116 L26.5,123.5 L34,126 L26.5,128.5 L24,136 L21.5,128.5 L14,126 L21.5,123.5 Z" fill="#14212B"/>
+                    <path d="M216,116 L218.5,123.5 L226,126 L218.5,128.5 L216,136 L213.5,128.5 L206,126 L213.5,123.5 Z" fill="#14212B"/>
+                    <!-- Curved Bottom Telugu Tagline -->
+                    <text font-family="'Noto Sans Telugu','Plus Jakarta Sans',sans-serif" font-weight="700" font-size="11.5" fill="#A0162E" letter-spacing="1.6">
+                        <textPath href="#${botId}" startOffset="50%" text-anchor="middle">ఇంటి ఇంటిలో SS చికెన్ &amp; ఫిష్!</textPath>
+                    </text>
+                    <!-- Inner Circle Rings -->
+                    <circle cx="120" cy="120" r="76" fill="none" stroke="#14212B" stroke-width="1.5"/>
+                    <circle cx="120" cy="120" r="72" fill="#E6F3F3" opacity="0.55"/>
+                    <!-- Upper Rooster Circle (shifted slightly up with clean separation) -->
+                    <circle cx="120" cy="100" r="42" fill="#FFFFFF" stroke="#C81E3A" stroke-width="2.2"/>
+                    <circle cx="120" cy="100" r="45" fill="none" stroke="#1E88E5" stroke-width="1.1"/>
+                    <!-- Rooster Emblem with SS -->
+                    <g transform="translate(120,90) scale(0.82)">
+                        <path d="M-7,-24 C-14,-28 -10,-35 -3,-32 C0,-38 10,-37 10,-30 C16,-31 19,-24 12,-20 C8,-18 2,-19 -7,-24 Z" fill="#C81E3A"/>
+                        <path d="M-10,-20 C-17,-14 -16,-4 -10,0 C-14,7 -12,17 -2,20 C8,22 18,14 17,0 C16,-11 10,-18 2,-18 C-1,-12 -6,-14 -10,-20 Z" fill="#C81E3A"/>
+                        <path d="M-6,-15 C-10,-10 -8,8 2,16 C12,14 15,2 10,-8 C6,-15 -2,-17 -6,-15 Z" fill="#FFFFFF"/>
+                        <path d="M-2,19 C9,18 16,9 15,-4" fill="none" stroke="#14212B" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="-6" cy="-14" r="1.5" fill="#14212B"/>
+                        <text x="1" y="-2" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-weight="900" font-size="13" fill="#14212B">S</text>
+                        <text x="6" y="10" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-weight="900" font-size="11" fill="#C81E3A">S</text>
+                    </g>
+                    <!-- Center Subtitle (positioned cleanly below rooster, above fish ring) -->
+                    <text x="120" y="122" text-anchor="middle" font-family="'Noto Sans Telugu',sans-serif" font-weight="800" font-size="7.8" fill="#007A78">చికెన్ &amp; ఫిష్ సెంటర్</text>
+                    <!-- Lower Fish & Prawns Circle (spaced cleanly below center subtitle) -->
+                    <circle cx="120" cy="158" r="27" fill="#FFFFFF" stroke="url(#${fishId})" stroke-width="3.2"/>
+                    <circle cx="120" cy="158" r="30" fill="none" stroke="#1E88E5" stroke-width="1"/>
+                    <!-- Twin Swirling Fish (Teal & Coral Red) -->
+                    <g transform="translate(120,152) scale(0.88)">
+                        <path d="M-2,-11 C-10,-11 -15,-5 -13,3 C-12,7 -8,10 -3,9 C-5,5 -5,-1 -2,-5 Z" fill="#007A78"/>
+                        <path d="M-13,3 L-18,7 L-15,0 Z" fill="#007A78"/>
+                        <circle cx="-7" cy="-5" r="1.1" fill="#FFFFFF"/>
+                        <path d="M2,11 C10,11 15,5 13,-3 C12,-7 8,-10 3,-9 C5,-5 5,1 2,5 Z" fill="#E03A3E"/>
+                        <path d="M13,-3 L18,-7 L15,0 Z" fill="#E03A3E"/>
+                        <circle cx="7" cy="5" r="1.1" fill="#FFFFFF"/>
+                    </g>
+                    <!-- Bottom Fish Label -->
+                    <text x="120" y="174" text-anchor="middle" font-family="'Noto Sans Telugu',sans-serif" font-weight="800" font-size="6.8" fill="#005452">చేపలు &amp; రొయ్యలు</text>
+                `;
+            });
+        }
+
+        // Init
+        renderExactSSLogos();
+        document.getElementById('favCountBadge').textContent = favorites.length;
+        renderTabs();
+        renderProducts();
+        initComboBuilder();
+        updateBulkEstimate();
+        updateCartUI();
+    </script>
+</body>
+</html>
